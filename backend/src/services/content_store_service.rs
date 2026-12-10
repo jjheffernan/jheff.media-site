@@ -23,7 +23,7 @@ pub async fn append_media(
     db: &Database,
 ) -> bool {
     let coll = db.collection::<ContentCollection>(CONTENT_COLLECTION);
-    let media_bson = match bson::to_bson(&media) {
+    let media_bson = match bson::serialize_to_bson(&media) {
         Ok(b) => b,
         Err(_) => return false,
     };

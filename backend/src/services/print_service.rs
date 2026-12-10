@@ -323,7 +323,7 @@ mod tests {
 
     #[test]
     fn old_orders_default_missing_price_fields() {
-        let order: PrintOrder = bson::from_document(doc! {
+        let order: PrintOrder = bson::deserialize_from_document(doc! {
             "userId": ObjectId::new(),
             "status": "requested",
             "items": [],

@@ -4,13 +4,15 @@ use jsonwebtoken::{DecodingKey, TokenData, Validation};
 use mongodb::Database;
 
 pub fn decode_token(token: String) -> jsonwebtoken::errors::Result<TokenData<UserToken>> {
-    let mut validation = Validation::default();
-    validation.validate_exp = true;
-    validation.leeway = 0;
+    let validation = Validation {
+        validate_exp: true,
+        leeway: 0,
+        ..Validation::default()
+    };
 
     jsonwebtoken::decode::<UserToken>(
         &token,
-        &DecodingKey::from_secret(jwt::key()),
+        &DecodingKey::from_secret(jwt::key()).expect("jwt hmac key"),
         &validation,
     )
 }
@@ -53,7 +55,7 @@ mod tests {
         let token = jsonwebtoken::encode(
             &Header::default(),
             &claims,
-            &EncodingKey::from_secret(crate::config::jwt::key()),
+            &EncodingKey::from_secret(crate::config::jwt::key()).expect("jwt hmac key"),
         )
         .unwrap();
         let decoded = decode_token(token).unwrap();

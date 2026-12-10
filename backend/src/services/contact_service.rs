@@ -263,7 +263,7 @@ mod tests {
 
     #[test]
     fn missing_status_defaults_to_new() {
-        let record: super::ContactRecord = bson::from_document(doc! {
+        let record: super::ContactRecord = bson::deserialize_from_document(doc! {
             "name": "A",
             "email": "a@b.c",
             "subject": "Hi",
