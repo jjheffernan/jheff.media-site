@@ -29,7 +29,7 @@ impl UserToken {
         jsonwebtoken::encode(
             &Header::default(),
             &payload,
-            &EncodingKey::from_secret(jwt::key()),
+            &EncodingKey::from_secret(jwt::key()).expect("jwt hmac key"),
         )
         .unwrap()
     }
