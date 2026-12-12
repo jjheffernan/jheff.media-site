@@ -385,9 +385,9 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "awc"
-version = "3.11.0"
+version = "3.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "781f1d79630fba4f17edf409d32dafd8f85432e9574d3159e6c8e8dd1f750d20"
+checksum = "adce26450b15062c94940dd44266016069fa89451d0378bc71feb2b512c9e1b7"
 dependencies = [
  "actix-codec",
  "actix-http",
@@ -395,7 +395,7 @@ dependencies = [
  "actix-service",
  "actix-tls",
  "actix-utils",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bytes",
  "cfg-if 1.0.4",
  "cookie",
@@ -404,6 +404,7 @@ dependencies = [
  "futures-util",
  "h2",
  "http 0.2.12",
+ "impl-more 0.3.10",
  "itoa",
  "log",
  "mime",
